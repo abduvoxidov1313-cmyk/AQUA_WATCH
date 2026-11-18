@@ -1,0 +1,18 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.xlsx
+*_backup*.py
+
+# Maxfiy va vaqtinchalik fayllar
+admin_hash.tmp
+main_before*.py
+
