@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from datetime import datetime
 import sqlite3
+import psycopg
+from psycopg.rows import dict_row
 import math
 import json
 import urllib.request
@@ -42,73 +44,151 @@ app.add_middleware(
 )
 
 DB_PATH = Path(__file__).with_name("aqua_watch.db")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 
+class DatabaseAdapter:
+    def __init__(self, connection, is_postgres):
+        self.connection = connection
+        self.is_postgres = is_postgres
+
+    def execute(self, sql, params=()):
+        if self.is_postgres:
+            sql = sql.replace("?", "%s")
+        return self.connection.execute(sql, params)
+
+
+from contextlib import contextmanager
+
+
+@contextmanager
 def connect_db():
-    db = sqlite3.connect(DB_PATH)
-    db.row_factory = sqlite3.Row
-    return db
+    if DATABASE_URL:
+        connection = psycopg.connect(
+            DATABASE_URL,
+            row_factory=dict_row
+        )
+        adapter = DatabaseAdapter(connection, True)
+    else:
+        connection = sqlite3.connect(DB_PATH)
+        connection.row_factory = sqlite3.Row
+        adapter = DatabaseAdapter(connection, False)
 
+    try:
+        yield adapter
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 def init_db():
     with connect_db() as db:
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS readings (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                value_ntu REAL NOT NULL,
-                created_at TEXT NOT NULL,
-                source TEXT NOT NULL
-            )
-        """)
+        if DATABASE_URL:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS readings (
+                    id BIGSERIAL PRIMARY KEY,
+                    value_ntu DOUBLE PRECISION NOT NULL,
+                    created_at TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    note TEXT
+                )
+            """)
 
-        columns = [
-            row["name"]
-            for row in db.execute(
-                "PRAGMA table_info(readings)"
-            ).fetchall()
-        ]
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS settings (
+                    id INTEGER PRIMARY KEY CHECK (id=1),
+                    threshold DOUBLE PRECISION
+                )
+            """)
 
-        if "note" not in columns:
-            db.execute(
-                "ALTER TABLE readings ADD COLUMN note TEXT"
-            )
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS alerts (
+                    id BIGSERIAL PRIMARY KEY,
+                    value_ntu DOUBLE PRECISION NOT NULL,
+                    threshold_ntu DOUBLE PRECISION NOT NULL,
+                    created_at TEXT NOT NULL,
+                    resolved_at TEXT,
+                    status TEXT NOT NULL,
+                    level INTEGER NOT NULL DEFAULT 1
+                )
+            """)
 
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS settings (
-                id INTEGER PRIMARY KEY CHECK (id=1),
-                threshold REAL
-            )
-        """)
+            db.execute("""
+                ALTER TABLE readings
+                ADD COLUMN IF NOT EXISTS note TEXT
+            """)
 
-        db.execute("""
-            INSERT OR IGNORE INTO settings (id, threshold)
-            VALUES (1, NULL)
-        """)
-
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS alerts (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                value_ntu REAL NOT NULL,
-                threshold_ntu REAL NOT NULL,
-                created_at TEXT NOT NULL,
-                resolved_at TEXT,
-                status TEXT NOT NULL,
-                level INTEGER NOT NULL DEFAULT 1
-            )
-        """)
-
-        alert_columns = [
-            row["name"]
-            for row in db.execute(
-                "PRAGMA table_info(alerts)"
-            ).fetchall()
-        ]
-
-        if "level" not in alert_columns:
             db.execute("""
                 ALTER TABLE alerts
-                ADD COLUMN level INTEGER NOT NULL DEFAULT 1
+                ADD COLUMN IF NOT EXISTS level INTEGER NOT NULL DEFAULT 1
             """)
+
+            db.execute("""
+                INSERT INTO settings (id, threshold)
+                VALUES (1, NULL)
+                ON CONFLICT (id) DO NOTHING
+            """)
+
+        else:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS readings (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    value_ntu REAL NOT NULL,
+                    created_at TEXT NOT NULL,
+                    source TEXT NOT NULL
+                )
+            """)
+
+            columns = [
+                row["name"]
+                for row in db.execute(
+                    "PRAGMA table_info(readings)"
+                ).fetchall()
+            ]
+
+            if "note" not in columns:
+                db.execute(
+                    "ALTER TABLE readings ADD COLUMN note TEXT"
+                )
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS settings (
+                    id INTEGER PRIMARY KEY CHECK (id=1),
+                    threshold REAL
+                )
+            """)
+
+            db.execute("""
+                INSERT OR IGNORE INTO settings (id, threshold)
+                VALUES (1, NULL)
+            """)
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS alerts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    value_ntu REAL NOT NULL,
+                    threshold_ntu REAL NOT NULL,
+                    created_at TEXT NOT NULL,
+                    resolved_at TEXT,
+                    status TEXT NOT NULL,
+                    level INTEGER NOT NULL DEFAULT 1
+                )
+            """)
+
+            alert_columns = [
+                row["name"]
+                for row in db.execute(
+                    "PRAGMA table_info(alerts)"
+                ).fetchall()
+            ]
+
+            if "level" not in alert_columns:
+                db.execute("""
+                    ALTER TABLE alerts
+                    ADD COLUMN level INTEGER NOT NULL DEFAULT 1
+                """)
 
 
 init_db()
@@ -802,8 +882,8 @@ def get_readings(request: Request):
         ).fetchall()
 
         total = db.execute(
-            "SELECT COUNT(*) FROM readings"
-        ).fetchone()[0]
+            "SELECT COUNT(*) AS total FROM readings"
+        ).fetchone()["total"]
 
     return {
         "total": total,
