@@ -16,3 +16,14 @@ __pycache__/
 admin_hash.tmp
 main_before*.py
 
+
+# AQUA WATCH maxfiy fayllari
+aqua_secret.key
+aqua_admin.hash
+admin_hash.tmp
+*.key
+*.hash
+
+# Virtual muhit va zaxira fayllari
+.venv*/
+*_backup*.db
