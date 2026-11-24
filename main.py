@@ -14,9 +14,21 @@ import json
 import urllib.request
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from fastapi.responses import StreamingResponse
 from io import BytesIO
 app = FastAPI(title="AQUA WATCH")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/sw.js")
+def service_worker():
+    return FileResponse(
+        Path(__file__).with_name("static") / "sw.js",
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/"}
+    )
+
 
 SECRET_KEY = os.getenv("AQUA_SECRET_KEY")
 
@@ -268,6 +280,14 @@ def dashboard(request: Request):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<meta name="description" content="AQUA WATCH ? suv loyqalanishini kuzatish platformasi">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AQUA WATCH">
 <meta name="theme-color" content="#07131f">
 <title>AQUA WATCH | Industrial Monitoring</title>
 <style>
@@ -1476,6 +1496,15 @@ async function clearThreshold() {
 
 
 loadData();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", {scope: "/"})
+            .then(() => console.log("AQUA WATCH PWA faol"))
+            .catch(error => console.error("PWA xatosi:", error));
+    });
+}
 </script>
 </body>
 </html>

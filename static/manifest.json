@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "AQUA WATCH",
+  "short_name": "AQUA WATCH",
+  "description": "Suv loyqalanishini kuzatish va ogohlantirish platformasi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123b5d",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
