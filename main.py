@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
@@ -288,7 +288,7 @@ def dashboard(request: Request):
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AQUA WATCH">
-<meta name="theme-color" content="#07131f">
+
 <title>AQUA WATCH | Industrial Monitoring</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -1012,41 +1012,668 @@ footer {
         height: 210px;
     }
 }
+
+
+/* AQUA WATCH - FINAL RESPONSIVE FIX */
+
+@media (max-width: 850px) {
+    .shell {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+    }
+
+    .sidebar, .main {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .panel, .chart-wrap, .data-box {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .data-box {
+        overflow-x: auto;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .shell {
+        display: block;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        padding: 10px 12px;
+        overflow: hidden;
+    }
+
+    .main {
+        padding: 14px 10px 28px;
+        overflow-x: hidden;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .topbar > *, .top-actions {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .top-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .metric, .panel, .hero {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .metric {
+        padding: 12px 10px;
+    }
+
+    .metric-value {
+        font-size: clamp(17px, 5vw, 22px);
+        overflow-wrap: anywhere;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .panel-head {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .chart-wrap {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .chart-wrap canvas, canvas {
+        max-width: 100%;
+    }
+
+    input, select, textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .actions button, .actions .btn {
+        flex: 1 1 140px;
+        max-width: 100%;
+    }
+
+    .report-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .report-row .btn {
+        max-width: 100%;
+    }
+
+    .data-box {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    footer {
+        line-height: 1.6;
+        padding-bottom: 10px;
+    }
+}
+
+
+
+/* AQUA WATCH - MOBILE DESIGN B */
+@media (max-width: 560px) {
+    body {
+        overflow-x: hidden;
+        background: #f3f7fb;
+    }
+
+    .shell {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding-bottom: 82px;
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: auto;
+        padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,.97);
+        border-top: 1px solid #dce6ef;
+        border-right: 0;
+        box-shadow: 0 -5px 22px rgba(20,45,70,.09);
+        backdrop-filter: blur(14px);
+    }
+
+    .sidebar .brand,
+    .sidebar .nav-label,
+    .sidebar .side-bottom {
+        display: none !important;
+    }
+
+    .sidebar .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+        overflow-x: auto;
+        padding: 0;
+        scrollbar-width: none;
+    }
+
+    .sidebar .nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar .nav a {
+        display: flex;
+        flex: 1 0 70px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        padding: 8px 3px;
+        border-radius: 12px;
+        font-size: 9px;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .sidebar .nav a.active {
+        background: #e8f3fb;
+        color: #0876b9;
+    }
+
+    .sidebar .nav-ico {
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    .main {
+        width: 100%;
+        max-width: 100%;
+        padding: 17px 12px 25px;
+        box-sizing: border-box;
+    }
+
+    .topbar {
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+        line-height: 1.2;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .top-actions {
+        width: auto;
+        gap: 7px;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .live-pill {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    .logout {
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 17px;
+        margin-bottom: 13px;
+        border-radius: 16px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+        line-height: 1.25;
+    }
+
+    .hero p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .hero-tag {
+        font-size: 8px;
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 13px;
+    }
+
+    .metric {
+        min-width: 0;
+        padding: 13px 11px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(20,45,70,.045);
+    }
+
+    .metric:nth-child(4) {
+        order: -1;
+        grid-column: 1 / -1;
+        padding: 17px;
+        background: linear-gradient(135deg, #e8f5ff, #ffffff);
+        border: 1px solid #cfe7f8;
+    }
+
+    .metric:nth-child(4) .metric-value {
+        font-size: 30px;
+        color: #0876b9;
+    }
+
+    .metric-label {
+        font-size: 8px;
+        line-height: 1.35;
+    }
+
+    .metric-value {
+        font-size: clamp(16px, 5vw, 21px);
+        overflow-wrap: anywhere;
+    }
+
+    .metric-foot {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .metric-icon {
+        font-size: 14px;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .panel {
+        min-width: 0;
+        margin-bottom: 11px;
+        padding: 14px;
+        border-radius: 15px;
+        box-sizing: border-box;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(20,45,70,.045);
+    }
+
+    .panel-head {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .panel-title {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .panel-sub {
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .panel-tag {
+        font-size: 7px;
+        white-space: nowrap;
+    }
+
+    .chart-wrap {
+        width: 100%;
+        height: 205px;
+        overflow: hidden;
+    }
+
+    .chart-wrap canvas,
+    canvas {
+        display: block;
+        max-width: 100%;
+    }
+
+    .status-card {
+        min-width: 0;
+    }
+
+    .status-line {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .state-note {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    #alarm,
+    #alerts {
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .field {
+        min-width: 0;
+    }
+
+    .field label {
+        font-size: 9px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        min-height: 43px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .actions button,
+    .actions .btn {
+        flex: 1 1 130px;
+        min-height: 42px;
+        font-size: 11px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .report-row {
+        gap: 12px;
+    }
+
+    .report-row > div {
+        min-width: 0;
+    }
+
+    .report-row .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 40px;
+        font-size: 11px;
+    }
+
+    .data-box {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    footer {
+        padding-bottom: 8px;
+        font-size: 8px;
+        line-height: 1.5;
+    }
+}
+
+
+/* AQUA-MOBILE-OVERFLOW-FIX */
+@media (max-width: 560px) {
+    html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .shell, .main {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .shell {
+        overflow-x: hidden !important;
+    }
+
+    .topbar, .hero, .metrics, .content-grid,
+    .panel, .metric, .chart-wrap, .report-row, footer {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .chart-wrap {
+        overflow: hidden !important;
+    }
+
+    .chart-wrap canvas, canvas {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .data-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    .data-box table {
+        min-width: 520px !important;
+    }
+}
+
+/* AQUA-MOBILE-GLOBAL-FIX */
+@media (max-width: 560px) {
+    *, *::before, *::after { box-sizing: border-box !important; }
+    html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+    body, .shell, .main { min-width: 0 !important; }
+    .shell, .main, .sidebar, .topbar, .hero, .metrics,
+    .content-grid, .panel, .metric, footer {
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    .content-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .chart-wrap { max-width: 100% !important; overflow: hidden !important; }
+    canvas { display: block; width: 100% !important; max-width: 100% !important; }
+    .data-box { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; }
+    .data-box table { min-width: 520px !important; }
+    input, select, textarea, button { max-width: 100% !important; }
+}
+
+/* AQUA WATCH - FINAL APP NAVIGATION */
+@media (max-width: 850px) {
+    .shell {
+        display: block !important;
+        width: 100% !important;
+        padding-bottom: 82px !important;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        z-index: 9999 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 7px 4px calc(7px + env(safe-area-inset-bottom)) !important;
+        background: rgba(255,255,255,.98) !important;
+        border-top: 1px solid #dce6ef !important;
+        border-right: 0 !important;
+        box-shadow: 0 -4px 18px rgba(20,45,70,.10) !important;
+    }
+
+    .sidebar .brand,
+    .sidebar .nav-label,
+    .sidebar .side-bottom {
+        display: none !important;
+    }
+
+    .sidebar .nav {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-around !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 2px !important;
+        overflow-x: auto !important;
+    }
+
+    .sidebar .nav a {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+        padding: 8px 2px !important;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    .sidebar .nav-ico {
+        font-size: 17px !important;
+        line-height: 1 !important;
+    }
+
+    .main {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 16px 12px 25px !important;
+    }
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">≈</div><div><div class="brand-name">AQUA WATCH</div><div class="brand-sub">WATER INTELLIGENCE</div></div></div>
+  <div class="brand"><div class="brand-mark">в‰€</div><div><div class="brand-name">AQUA WATCH</div><div class="brand-sub">WATER INTELLIGENCE</div></div></div>
   <div class="nav-label">ASOSIY MENYU</div>
   <nav class="nav">
-    <a class="active" href="#overview"><span class="nav-ico">◈</span>Umumiy panel</a>
-    <a href="#measurements"><span class="nav-ico">⌁</span>O‘lchov kiritish</a>
-    <a href="#alerts-panel"><span class="nav-ico">⚑</span>Ogohlantirishlar</a>
-    <a href="#history-panel"><span class="nav-ico">▤</span>O‘lchovlar tarixi</a>
-    <a href="#reports"><span class="nav-ico">⇩</span>Hisobotlar</a>
-    <a href="#settings"><span class="nav-ico">⚙</span>Sozlamalar</a>
+    <a class="active" href="#overview"><span class="nav-ico">в—€</span>Umumiy panel</a>
+    <a href="#measurements"><span class="nav-ico">вЊЃ</span>OвЂlchov kiritish</a>
+    <a href="#alerts-panel"><span class="nav-ico">вљ‘</span>Ogohlantirishlar</a>
+    <a href="#history-panel"><span class="nav-ico">в–¤</span>OвЂlchovlar tarixi</a>
+    <a href="#reports"><span class="nav-ico">в‡©</span>Hisobotlar</a>
+    <a href="#settings"><span class="nav-ico">вљ™</span>Sozlamalar</a>
   </nav>
-  <div class="side-bottom"><div class="side-status"><span class="dot"></span> PLATFORM ONLINE</div><p>AQUA WATCH monitoring tizimi faol. Sensor ulanmagan — hozircha sinov rejimi.</p></div>
+  <div class="side-bottom"><div class="side-status"><span class="dot"></span> PLATFORM ONLINE</div><p>AQUA WATCH monitoring tizimi faol. Sensor ulanmagan вЂ” hozircha sinov rejimi.</p></div>
 </aside>
 <main class="main" id="overview">
   <div class="topbar">
     <div><div class="eyebrow">INDUSTRIAL WATER MONITORING / 01</div><h1>Monitoring markazi</h1></div>
-    <div class="top-actions"><div class="live-pill"><span class="dot"></span> SYSTEM ONLINE</div><a class="logout" href="/logout">Chiqish ↗</a></div>
+    <div class="top-actions"><div class="live-pill"><span class="dot"></span> SYSTEM ONLINE</div><a class="logout" href="/logout">Chiqish в†—</a></div>
   </div>
   <section class="hero">
-    <div class="hero-content"><div class="hero-tag">◉ AQUA WATCH CONTROL SYSTEM</div><h2>Suv loyqaligi monitoringi</h2><p>O‘lchovlarni kuzating, belgilangan chegaradan oshish holatlarini aniqlang va mas’ul xodimga tekshiruv zarurligi haqida signal bering. Tizim suv sifatiga yakuniy baho bermaydi.</p></div>
+    <div class="hero-content"><div class="hero-tag">в—‰ AQUA WATCH CONTROL SYSTEM</div><h2>Suv loyqaligi monitoringi</h2><p>OвЂlchovlarni kuzating, belgilangan chegaradan oshish holatlarini aniqlang va masвЂ™ul xodimga tekshiruv zarurligi haqida signal bering. Tizim suv sifatiga yakuniy baho bermaydi.</p></div>
   </section>
   <section class="metrics">
-    <div class="metric"><div class="metric-top"><span class="metric-label">JAMI O‘LCHOVLAR</span><span class="metric-icon">▤</span></div><div class="metric-value" id="totalReadings">0</div><div class="metric-foot">Bazadagi yozuvlar soni</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">O‘RTACHA LOYQALIK</span><span class="metric-icon">∿</span></div><div class="metric-value" id="averageNtu">0.00</div><div class="metric-foot">NTU bo‘yicha o‘rtacha</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">ENG YUQORI QIYMAT</span><span class="metric-icon">↗</span></div><div class="metric-value" id="maximumNtu">0.00</div><div class="metric-foot">Kuzatilgan maksimum</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">JORIY LOYQALIK</span><span class="metric-icon">◉</span></div><div class="metric-value" id="current">-- NTU</div><div class="metric-foot">Oxirgi saqlangan o‘lchov</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">BELGILANGAN CHEGARA</span><span class="metric-icon">⌖</span></div><div class="metric-value" id="threshold">Sozlanmagan</div><div class="metric-foot">Mutaxassis tasdiqlagan qiymat</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">JAMI OвЂLCHOVLAR</span><span class="metric-icon">в–¤</span></div><div class="metric-value" id="totalReadings">0</div><div class="metric-foot">Bazadagi yozuvlar soni</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">OвЂRTACHA LOYQALIK</span><span class="metric-icon">в€ї</span></div><div class="metric-value" id="averageNtu">0.00</div><div class="metric-foot">NTU boвЂyicha oвЂrtacha</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">ENG YUQORI QIYMAT</span><span class="metric-icon">в†—</span></div><div class="metric-value" id="maximumNtu">0.00</div><div class="metric-foot">Kuzatilgan maksimum</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">JORIY LOYQALIK</span><span class="metric-icon">в—‰</span></div><div class="metric-value" id="current">-- NTU</div><div class="metric-foot">Oxirgi saqlangan oвЂlchov</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">BELGILANGAN CHEGARA</span><span class="metric-icon">вЊ–</span></div><div class="metric-value" id="threshold">Sozlanmagan</div><div class="metric-foot">Mutaxassis tasdiqlagan qiymat</div></div>
   </section>
   <div class="content-grid">
     <section class="panel">
-      <div class="panel-head"><div><h3 class="panel-title">Loyqalik dinamikasi</h3><div class="panel-sub">Oxirgi 50 ta saqlangan o‘lchov</div></div><span class="panel-tag">LIVE DATA VIEW</span></div>
+      <div class="panel-head"><div><h3 class="panel-title">Loyqalik dinamikasi</h3><div class="panel-sub">Oxirgi 50 ta saqlangan oвЂlchov</div></div><span class="panel-tag">LIVE DATA VIEW</span></div>
       <div class="chart-wrap"><canvas id="chart" width="900" height="260"></canvas></div>
     </section>
     <section class="panel">
@@ -1056,22 +1683,22 @@ footer {
         <div class="status-line"><span>Platforma</span><strong>ISHLAYAPTI</strong></div>
         <div class="status-line"><span>Sensor</span><strong>ULANMAGAN</strong></div>
         <div class="status-line"><span>Ish rejimi</span><strong>TEST MODE</strong></div>
-        <div class="status-line"><span>O‘lchovlar</span><strong id="system">Yuklanmoqda...</strong></div>
-        <div class="state-note">Sensor ulanmaguncha qiymatlar operator tomonidan qo‘lda kiritiladi. Avtomatik o‘lchov hozircha faol emas.</div>
+        <div class="status-line"><span>OвЂlchovlar</span><strong id="system">Yuklanmoqda...</strong></div>
+        <div class="state-note">Sensor ulanmaguncha qiymatlar operator tomonidan qoвЂlda kiritiladi. Avtomatik oвЂlchov hozircha faol emas.</div>
       </div>
     </section>
   </div>
   <section class="panel" id="alerts-panel">
-    <div class="panel-head"><div><h3 class="panel-title">Ogohlantirish markazi</h3><div class="panel-sub">Chegara oshganda mas’ul xodim tekshirishi uchun signal</div></div><span class="panel-tag">ALERT MONITOR</span></div>
+    <div class="panel-head"><div><h3 class="panel-title">Ogohlantirish markazi</h3><div class="panel-sub">Chegara oshganda masвЂ™ul xodim tekshirishi uchun signal</div></div><span class="panel-tag">ALERT MONITOR</span></div>
     <div id="alarm" class="ok">Chegara sozlanmagan. Avtomatik baholash faol emas.</div>
     <div id="alerts">Yuklanmoqda...</div>
   </section>
   <div class="content-grid">
     <section class="panel" id="measurements">
-      <div class="panel-head"><div><h3 class="panel-title">Yangi o‘lchov kiritish</h3><div class="panel-sub">Operator tomonidan qayd etiladigan NTU qiymati</div></div><span class="panel-tag">MANUAL INPUT</span></div>
+      <div class="panel-head"><div><h3 class="panel-title">Yangi oвЂlchov kiritish</h3><div class="panel-sub">Operator tomonidan qayd etiladigan NTU qiymati</div></div><span class="panel-tag">MANUAL INPUT</span></div>
       <div class="field"><label for="ntu">SUV LOYQALIGI (NTU)</label><input id="ntu" type="number" min="0" step="0.01" placeholder="Masalan: 1.25"></div>
-      <div class="field"><label for="measurementNote">IZOH</label><input id="measurementNote" type="text" maxlength="500" placeholder="O‘lchov haqida izoh"></div>
-      <div class="actions"><button onclick="addReading()">O‘lchovni saqlash →</button></div>
+      <div class="field"><label for="measurementNote">IZOH</label><input id="measurementNote" type="text" maxlength="500" placeholder="OвЂlchov haqida izoh"></div>
+      <div class="actions"><button onclick="addReading()">OвЂlchovni saqlash в†’</button></div>
       <p class="message" id="message"></p>
     </section>
     <section class="panel" id="settings">
@@ -1082,21 +1709,21 @@ footer {
     </section>
   </div>
   <section class="panel" id="history-panel">
-    <div class="panel-head"><div><h3 class="panel-title">O‘lchovlar tarixi</h3><div class="panel-sub">Oxirgi qayd etilgan natijalar</div></div><span class="panel-tag">HISTORY LOG</span></div>
+    <div class="panel-head"><div><h3 class="panel-title">OвЂlchovlar tarixi</h3><div class="panel-sub">Oxirgi qayd etilgan natijalar</div></div><span class="panel-tag">HISTORY LOG</span></div>
     <div class="data-box" id="history">Yuklanmoqda...</div>
   </section>
   <section class="panel" id="reports">
-    <div class="panel-head"><div><h3 class="panel-title">Hisobotlar va eksport</h3><div class="panel-sub">O‘lchov ma’lumotlarini Excel formatida olish</div></div><span class="panel-tag">DATA EXPORT</span></div>
-    <div class="report-row"><div><strong>AQUA WATCH — umumiy Excel hisoboti</strong><span>Umumiy statistika va o‘lchovlar tarixi</span></div><a class="btn" href="/api/reports/excel">Excel yuklab olish ↓</a></div>
+    <div class="panel-head"><div><h3 class="panel-title">Hisobotlar va eksport</h3><div class="panel-sub">OвЂlchov maвЂ™lumotlarini Excel formatida olish</div></div><span class="panel-tag">DATA EXPORT</span></div>
+    <div class="report-row"><div><strong>AQUA WATCH вЂ” umumiy Excel hisoboti</strong><span>Umumiy statistika va oвЂlchovlar tarixi</span></div><a class="btn" href="/api/reports/excel">Excel yuklab olish в†“</a></div>
     <div style="height:18px"></div>
     <div class="form-grid">
       <div class="field"><label for="dateFrom">BOSHLANISH SANASI</label><input type="date" id="dateFrom"></div>
       <div class="field"><label for="dateTo">TUGASH SANASI</label><input type="date" id="dateTo"></div>
     </div>
-    <div class="actions"><button onclick="filterReadings()">Qidirish</button><button class="secondary" onclick="loadData()">Barchasini ko‘rsatish</button><button class="secondary" onclick="downloadFilteredExcel()">Tanlangan davrni Excelga olish</button></div>
+    <div class="actions"><button onclick="filterReadings()">Qidirish</button><button class="secondary" onclick="loadData()">Barchasini koвЂrsatish</button><button class="secondary" onclick="downloadFilteredExcel()">Tanlangan davrni Excelga olish</button></div>
     <div id="filteredHistory" class="data-box" style="margin-top:14px"></div>
   </section>
-  <footer>AQUA WATCH · INDUSTRIAL MONITORING PLATFORM · TEST MODE</footer>
+  <footer>AQUA WATCH В· INDUSTRIAL MONITORING PLATFORM В· TEST MODE</footer>
 </main>
 </div>
 <script>
@@ -1162,7 +1789,7 @@ async function loadData() {
 
                 '<p><b>' +
                 Number(r.value_ntu).toFixed(2) +
-                ' NTU</b> — ' +
+                ' NTU</b> вЂ” ' +
                 escapeHtml(r.created_at) +
 
                 ' <span class="muted">(' +
@@ -1177,7 +1804,7 @@ async function loadData() {
 
                 '</p>'
 
-            ).join('') || 'Hozircha ma’lumot yo‘q';
+            ).join('') || 'Hozircha maвЂ™lumot yoвЂq';
 
 
         drawChart(rows);
@@ -1207,13 +1834,13 @@ async function loadData() {
 
             alarm.className = 'alert';
             alarm.textContent =
-                'OGOHLANTIRISH: oxirgi qiymat belgilangan chegaradan oshgan. Mas’ul xodim tekshirishi kerak.';
+                'OGOHLANTIRISH: oxirgi qiymat belgilangan chegaradan oshgan. MasвЂ™ul xodim tekshirishi kerak.';
 
         } else {
 
             alarm.className = 'ok';
             alarm.textContent =
-                'Faol ogohlantirish yo‘q. Bu suv xavfsizligini tasdiqlamaydi.';
+                'Faol ogohlantirish yoвЂq. Bu suv xavfsizligini tasdiqlamaydi.';
         }
 
 
@@ -1227,8 +1854,8 @@ async function loadData() {
                     (a.status === 'ACTIVE' ? 'alert' : 'ok') +
                     '">' +
 
-                   '<b>' + escapeHtml(a.status) + '</b> — ' +
-'<b>' + (Number(a.level) === 2 ? '2-DARAJA' : '1-DARAJA') + '</b> — ' +
+                   '<b>' + escapeHtml(a.status) + '</b> вЂ” ' +
+'<b>' + (Number(a.level) === 2 ? '2-DARAJA' : '1-DARAJA') + '</b> вЂ” ' +
                     Number(a.value_ntu).toFixed(2) + ' NTU' +
 
                     '<br><span class="muted">Chegara: ' +
@@ -1245,7 +1872,7 @@ async function loadData() {
                     '</div>'
 
                 ).join('')
-                : 'Hozircha ogohlantirish tarixi yo‘q.';
+                : 'Hozircha ogohlantirish tarixi yoвЂq.';
 
 
     } catch(e) {
@@ -1281,7 +1908,7 @@ function drawChart(rows) {
     if (!rows.length) {
 
         ctx.fillStyle = '#64748b';
-        ctx.fillText('Hozircha ma’lumot yo‘q', 55, 130);
+        ctx.fillText('Hozircha maвЂ™lumot yoвЂq', 55, 130);
 
         return;
     }
@@ -1319,7 +1946,7 @@ async function filterReadings() {
         return;
     }
     if (from > to) {
-        result.textContent = 'Sana oralig‘i noto‘g‘ri.';
+        result.textContent = 'Sana oraligвЂi notoвЂgвЂri.';
         return;
     }
 
@@ -1334,13 +1961,13 @@ async function filterReadings() {
             ? filtered.map(r =>
                 '<p><b>' +
                 Number(r.value_ntu).toFixed(2) +
-                ' NTU</b> — ' +
+                ' NTU</b> вЂ” ' +
                 escapeHtml(r.created_at) +
                 '<br><span class="muted">Izoh: ' +
-                escapeHtml(r.note || 'Yo‘q') +
+                escapeHtml(r.note || 'YoвЂq') +
                 '</span></p>'
             ).join('')
-            : 'Tanlangan davrda o‘lchov topilmadi.';
+            : 'Tanlangan davrda oвЂlchov topilmadi.';
     } catch (e) {
         result.textContent = e.message;
     }
@@ -1356,7 +1983,7 @@ function downloadFilteredExcel() {
         return;
     }
     if (from > to) {
-        alert('Sana oralig‘i noto‘g‘ri.');
+        alert('Sana oraligвЂi notoвЂgвЂri.');
         return;
     }
 
@@ -1382,7 +2009,7 @@ async function addReading() {
     ) {
 
         document.getElementById('message').textContent =
-            'Noto‘g‘ri qiymat.';
+            'NotoвЂgвЂri qiymat.';
 
         return;
     }
@@ -1415,7 +2042,7 @@ async function addReading() {
         document.getElementById('measurementNote').value = '';
 
         document.getElementById('message').textContent =
-            'O‘lchov va izoh muvaffaqiyatli saqlandi.';
+            'OвЂlchov va izoh muvaffaqiyatli saqlandi.';
 
         await loadData();
 
@@ -1439,7 +2066,7 @@ async function saveThreshold() {
     ) {
 
         document.getElementById('settingMessage').textContent =
-            'Chegara qiymatini to‘g‘ri kiriting.';
+            'Chegara qiymatini toвЂgвЂri kiriting.';
 
         return;
     }
@@ -1576,10 +2203,10 @@ def set_threshold(data: dict, request: Request):
     value = data.get("threshold")
 
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise HTTPException(400, "Chegara son bo‘lishi kerak")
+        raise HTTPException(400, "Chegara son boвЂlishi kerak")
 
     if not math.isfinite(value) or value < 0:
-        raise HTTPException(400, "Chegara noto‘g‘ri")
+        raise HTTPException(400, "Chegara notoвЂgвЂri")
 
     with connect_db() as db:
 
@@ -1717,7 +2344,7 @@ def add_reading(data: dict, request: Request):
                 )
 
                 telegram_message = (
-                    f"AQUA WATCH — {desired_level}-DARAJALI OGOHLANTIRISH\n\n"
+                    f"AQUA WATCH вЂ” {desired_level}-DARAJALI OGOHLANTIRISH\n\n"
                     f"Loyqalik: {value:.2f} NTU\n"
                     f"Belgilangan chegara: {threshold:.2f} NTU\n"
                     f"2-daraja chegarasi: {threshold * 2:.2f} NTU\n"
@@ -1735,7 +2362,7 @@ def add_reading(data: dict, request: Request):
 
                 if desired_level > old_level:
                     telegram_message = (
-                        "AQUA WATCH — 2-DARAJAGA KO'TARILDI!\n\n"
+                        "AQUA WATCH вЂ” 2-DARAJAGA KO'TARILDI!\n\n"
                         f"Loyqalik: {value:.2f} NTU\n"
                         f"Belgilangan chegara: {threshold:.2f} NTU\n"
                         f"2-daraja chegarasi: {threshold * 2:.2f} NTU\n"
@@ -1754,7 +2381,7 @@ def add_reading(data: dict, request: Request):
             )
 
             telegram_message = (
-                "AQUA WATCH — OGOHLANTIRISH YOPILDI\n\n"
+                "AQUA WATCH вЂ” OGOHLANTIRISH YOPILDI\n\n"
                 f"Joriy loyqalik: {value:.2f} NTU\n"
                 f"Belgilangan chegara: {threshold:.2f} NTU\n"
                 f"Vaqt: {now}\n\n"
@@ -1798,9 +2425,9 @@ def export_excel(
             datetime.strptime(date_from, "%Y-%m-%d")
             datetime.strptime(date_to, "%Y-%m-%d")
         except ValueError:
-            raise HTTPException(400, "Sana formati noto‘g‘ri")
+            raise HTTPException(400, "Sana formati notoвЂgвЂri")
         if date_from > date_to:
-            raise HTTPException(400, "Sana oralig‘i noto‘g‘ri")
+            raise HTTPException(400, "Sana oraligвЂi notoвЂgвЂri")
 
     workbook = Workbook()
     summary = workbook.active
@@ -1829,11 +2456,11 @@ def export_excel(
     total = len(values)
     average = sum(values) / total if total else 0
     maximum = max(values) if total else 0
-    summary.append(["Jami o‘lchovlar", total])
-    summary.append(["O‘rtacha loyqalik (NTU)", round(average, 2)])
+    summary.append(["Jami oвЂlchovlar", total])
+    summary.append(["OвЂrtacha loyqalik (NTU)", round(average, 2)])
     summary.append(["Eng yuqori loyqalik (NTU)", round(maximum, 2)])
 
-    history = workbook.create_sheet("O‘lchovlar tarixi")
+    history = workbook.create_sheet("OвЂlchovlar tarixi")
     history.append(["T/r", "Sana va vaqt", "Loyqalik (NTU)", "Manba", "Izoh"])
     for index, row in enumerate(rows, start=1):
         history.append([
@@ -1871,3 +2498,4 @@ def export_excel(
             "Content-Disposition": f'attachment; filename="{filename}"'
         }
     )
+
