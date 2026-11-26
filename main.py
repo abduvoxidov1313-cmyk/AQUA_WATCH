@@ -1,4 +1,4 @@
-﻿
+
 from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
@@ -1639,41 +1639,49 @@ footer {
         padding: 16px 12px 25px !important;
     }
 }
+/* AQUA WATCH SEPARATE SCREENS */
+.app-section {
+    display: none;
+}
+.app-section.active {
+    display: block;
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">в‰€</div><div><div class="brand-name">AQUA WATCH</div><div class="brand-sub">WATER INTELLIGENCE</div></div></div>
+  <div class="brand"><div class="brand-mark">💧</div><div><div class="brand-name">AQUA WATCH</div><div class="brand-sub">WATER INTELLIGENCE</div></div></div>
   <div class="nav-label">ASOSIY MENYU</div>
   <nav class="nav">
-    <a class="active" href="#overview"><span class="nav-ico">в—€</span>Umumiy panel</a>
-    <a href="#measurements"><span class="nav-ico">вЊЃ</span>OвЂlchov kiritish</a>
-    <a href="#alerts-panel"><span class="nav-ico">вљ‘</span>Ogohlantirishlar</a>
-    <a href="#history-panel"><span class="nav-ico">в–¤</span>OвЂlchovlar tarixi</a>
-    <a href="#reports"><span class="nav-ico">в‡©</span>Hisobotlar</a>
-    <a href="#settings"><span class="nav-ico">вљ™</span>Sozlamalar</a>
+    <a class="active" href="#overview"><span class="nav-ico">◈</span>Umumiy panel</a>
+    <a href="#measurements"><span class="nav-ico">⌁</span>O‘lchov kiritish</a>
+    <a href="#alerts-panel"><span class="nav-ico">⚠</span>Ogohlantirishlar</a>
+    <a href="#history-panel"><span class="nav-ico">▤</span>O‘lchovlar tarixi</a>
+    <a href="#reports"><span class="nav-ico">⇩</span>Hisobotlar</a>
+    <a href="#settings"><span class="nav-ico">⚙</span>Sozlamalar</a>
   </nav>
-  <div class="side-bottom"><div class="side-status"><span class="dot"></span> PLATFORM ONLINE</div><p>AQUA WATCH monitoring tizimi faol. Sensor ulanmagan вЂ” hozircha sinov rejimi.</p></div>
+  <div class="side-bottom"><div class="side-status"><span class="dot"></span> PLATFORM ONLINE</div><p>AQUA WATCH monitoring tizimi faol. Sensor ulanmagan — hozircha sinov rejimi.</p></div>
 </aside>
 <main class="main" id="overview">
   <div class="topbar">
     <div><div class="eyebrow">INDUSTRIAL WATER MONITORING / 01</div><h1>Monitoring markazi</h1></div>
-    <div class="top-actions"><div class="live-pill"><span class="dot"></span> SYSTEM ONLINE</div><a class="logout" href="/logout">Chiqish в†—</a></div>
+    <div class="top-actions"><div class="live-pill"><span class="dot"></span> SYSTEM ONLINE</div><a class="logout" href="/logout">Chiqish ↗</a></div>
   </div>
+  <section class="app-section active" id="screen-overview">
   <section class="hero">
-    <div class="hero-content"><div class="hero-tag">в—‰ AQUA WATCH CONTROL SYSTEM</div><h2>Suv loyqaligi monitoringi</h2><p>OвЂlchovlarni kuzating, belgilangan chegaradan oshish holatlarini aniqlang va masвЂ™ul xodimga tekshiruv zarurligi haqida signal bering. Tizim suv sifatiga yakuniy baho bermaydi.</p></div>
+    <div class="hero-content"><div class="hero-tag">◉ AQUA WATCH CONTROL SYSTEM</div><h2>Suv loyqaligi monitoringi</h2><p>O‘lchovlarni kuzating, belgilangan chegaradan oshish holatlarini aniqlang va mas’ul xodimga tekshiruv zarurligi haqida signal bering. Tizim suv sifatiga yakuniy baho bermaydi.</p></div>
   </section>
   <section class="metrics">
-    <div class="metric"><div class="metric-top"><span class="metric-label">JAMI OвЂLCHOVLAR</span><span class="metric-icon">в–¤</span></div><div class="metric-value" id="totalReadings">0</div><div class="metric-foot">Bazadagi yozuvlar soni</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">OвЂRTACHA LOYQALIK</span><span class="metric-icon">в€ї</span></div><div class="metric-value" id="averageNtu">0.00</div><div class="metric-foot">NTU boвЂyicha oвЂrtacha</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">ENG YUQORI QIYMAT</span><span class="metric-icon">в†—</span></div><div class="metric-value" id="maximumNtu">0.00</div><div class="metric-foot">Kuzatilgan maksimum</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">JORIY LOYQALIK</span><span class="metric-icon">в—‰</span></div><div class="metric-value" id="current">-- NTU</div><div class="metric-foot">Oxirgi saqlangan oвЂlchov</div></div>
-    <div class="metric"><div class="metric-top"><span class="metric-label">BELGILANGAN CHEGARA</span><span class="metric-icon">вЊ–</span></div><div class="metric-value" id="threshold">Sozlanmagan</div><div class="metric-foot">Mutaxassis tasdiqlagan qiymat</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">JAMI O‘LCHOVLAR</span><span class="metric-icon">▤</span></div><div class="metric-value" id="totalReadings">0</div><div class="metric-foot">Bazadagi yozuvlar soni</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">O‘RTACHA LOYQALIK</span><span class="metric-icon">∿</span></div><div class="metric-value" id="averageNtu">0.00</div><div class="metric-foot">NTU bo‘yicha o‘rtacha</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">ENG YUQORI QIYMAT</span><span class="metric-icon">↗</span></div><div class="metric-value" id="maximumNtu">0.00</div><div class="metric-foot">Kuzatilgan maksimum</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">JORIY LOYQALIK</span><span class="metric-icon">◉</span></div><div class="metric-value" id="current">-- NTU</div><div class="metric-foot">Oxirgi saqlangan o‘lchov</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">BELGILANGAN CHEGARA</span><span class="metric-icon">⌖</span></div><div class="metric-value" id="threshold">Sozlanmagan</div><div class="metric-foot">Mutaxassis tasdiqlagan qiymat</div></div>
   </section>
   <div class="content-grid">
     <section class="panel">
-      <div class="panel-head"><div><h3 class="panel-title">Loyqalik dinamikasi</h3><div class="panel-sub">Oxirgi 50 ta saqlangan oвЂlchov</div></div><span class="panel-tag">LIVE DATA VIEW</span></div>
+      <div class="panel-head"><div><h3 class="panel-title">Loyqalik dinamikasi</h3><div class="panel-sub">Oxirgi 50 ta saqlangan o‘lchov</div></div><span class="panel-tag">LIVE DATA VIEW</span></div>
       <div class="chart-wrap"><canvas id="chart" width="900" height="260"></canvas></div>
     </section>
     <section class="panel">
@@ -1683,50 +1691,91 @@ footer {
         <div class="status-line"><span>Platforma</span><strong>ISHLAYAPTI</strong></div>
         <div class="status-line"><span>Sensor</span><strong>ULANMAGAN</strong></div>
         <div class="status-line"><span>Ish rejimi</span><strong>TEST MODE</strong></div>
-        <div class="status-line"><span>OвЂlchovlar</span><strong id="system">Yuklanmoqda...</strong></div>
-        <div class="state-note">Sensor ulanmaguncha qiymatlar operator tomonidan qoвЂlda kiritiladi. Avtomatik oвЂlchov hozircha faol emas.</div>
+        <div class="status-line"><span>O‘lchovlar</span><strong id="system">Yuklanmoqda...</strong></div>
+        <div class="state-note">Sensor ulanmaguncha qiymatlar operator tomonidan qo‘lda kiritiladi. Avtomatik o‘lchov hozircha faol emas.</div>
       </div>
     </section>
   </div>
+  </section>
+  <section class="app-section" id="screen-alerts">
   <section class="panel" id="alerts-panel">
-    <div class="panel-head"><div><h3 class="panel-title">Ogohlantirish markazi</h3><div class="panel-sub">Chegara oshganda masвЂ™ul xodim tekshirishi uchun signal</div></div><span class="panel-tag">ALERT MONITOR</span></div>
+    <div class="panel-head"><div><h3 class="panel-title">Ogohlantirish markazi</h3><div class="panel-sub">Chegara oshganda mas’ul xodim tekshirishi uchun signal</div></div><span class="panel-tag">ALERT MONITOR</span></div>
     <div id="alarm" class="ok">Chegara sozlanmagan. Avtomatik baholash faol emas.</div>
     <div id="alerts">Yuklanmoqda...</div>
   </section>
-  <div class="content-grid">
+  </section>
+  <section class="app-section" id="screen-measurements">
     <section class="panel" id="measurements">
-      <div class="panel-head"><div><h3 class="panel-title">Yangi oвЂlchov kiritish</h3><div class="panel-sub">Operator tomonidan qayd etiladigan NTU qiymati</div></div><span class="panel-tag">MANUAL INPUT</span></div>
+      <div class="panel-head"><div><h3 class="panel-title">Yangi o‘lchov kiritish</h3><div class="panel-sub">Operator tomonidan qayd etiladigan NTU qiymati</div></div><span class="panel-tag">MANUAL INPUT</span></div>
       <div class="field"><label for="ntu">SUV LOYQALIGI (NTU)</label><input id="ntu" type="number" min="0" step="0.01" placeholder="Masalan: 1.25"></div>
-      <div class="field"><label for="measurementNote">IZOH</label><input id="measurementNote" type="text" maxlength="500" placeholder="OвЂlchov haqida izoh"></div>
-      <div class="actions"><button onclick="addReading()">OвЂlchovni saqlash в†’</button></div>
+      <div class="field"><label for="measurementNote">IZOH</label><input id="measurementNote" type="text" maxlength="500" placeholder="O‘lchov haqida izoh"></div>
+      <div class="actions"><button onclick="addReading()">O‘lchovni saqlash →</button></div>
       <p class="message" id="message"></p>
     </section>
+  </section>
+  <section class="app-section" id="screen-settings">
     <section class="panel" id="settings">
       <div class="panel-head"><div><h3 class="panel-title">Chegara sozlamasi</h3><div class="panel-sub">Faqat tasdiqlangan NTU qiymatini kiriting</div></div><span class="panel-tag">THRESHOLD</span></div>
       <div class="field"><label for="limit">BELGILANGAN CHEGARA (NTU)</label><input id="limit" type="number" min="0" step="0.01" placeholder="Tasdiqlangan NTU chegarasi"></div>
       <div class="actions"><button onclick="saveThreshold()">Saqlash</button><button class="secondary" onclick="clearThreshold()">Bekor qilish</button></div>
       <p class="message" id="settingMessage"></p>
     </section>
-  </div>
+  </section>
+  <section class="app-section" id="screen-history">
   <section class="panel" id="history-panel">
-    <div class="panel-head"><div><h3 class="panel-title">OвЂlchovlar tarixi</h3><div class="panel-sub">Oxirgi qayd etilgan natijalar</div></div><span class="panel-tag">HISTORY LOG</span></div>
+    <div class="panel-head"><div><h3 class="panel-title">O‘lchovlar tarixi</h3><div class="panel-sub">Oxirgi qayd etilgan natijalar</div></div><span class="panel-tag">HISTORY LOG</span></div>
     <div class="data-box" id="history">Yuklanmoqda...</div>
   </section>
+  </section>
+  <section class="app-section" id="screen-reports">
   <section class="panel" id="reports">
-    <div class="panel-head"><div><h3 class="panel-title">Hisobotlar va eksport</h3><div class="panel-sub">OвЂlchov maвЂ™lumotlarini Excel formatida olish</div></div><span class="panel-tag">DATA EXPORT</span></div>
-    <div class="report-row"><div><strong>AQUA WATCH вЂ” umumiy Excel hisoboti</strong><span>Umumiy statistika va oвЂlchovlar tarixi</span></div><a class="btn" href="/api/reports/excel">Excel yuklab olish в†“</a></div>
+    <div class="panel-head"><div><h3 class="panel-title">Hisobotlar va eksport</h3><div class="panel-sub">O‘lchov ma’lumotlarini Excel formatida olish</div></div><span class="panel-tag">DATA EXPORT</span></div>
+    <div class="report-row"><div><strong>AQUA WATCH — umumiy Excel hisoboti</strong><span>Umumiy statistika va o‘lchovlar tarixi</span></div><a class="btn" href="/api/reports/excel">Excel yuklab olish ↓</a></div>
     <div style="height:18px"></div>
     <div class="form-grid">
       <div class="field"><label for="dateFrom">BOSHLANISH SANASI</label><input type="date" id="dateFrom"></div>
       <div class="field"><label for="dateTo">TUGASH SANASI</label><input type="date" id="dateTo"></div>
     </div>
-    <div class="actions"><button onclick="filterReadings()">Qidirish</button><button class="secondary" onclick="loadData()">Barchasini koвЂrsatish</button><button class="secondary" onclick="downloadFilteredExcel()">Tanlangan davrni Excelga olish</button></div>
+    <div class="actions"><button onclick="filterReadings()">Qidirish</button><button class="secondary" onclick="loadData()">Barchasini ko‘rsatish</button><button class="secondary" onclick="downloadFilteredExcel()">Tanlangan davrni Excelga olish</button></div>
     <div id="filteredHistory" class="data-box" style="margin-top:14px"></div>
+  </section>
   </section>
   <footer>AQUA WATCH В· INDUSTRIAL MONITORING PLATFORM В· TEST MODE</footer>
 </main>
 </div>
 <script>
+// AQUA WATCH: alohida ekranlar navigatsiyasi
+const screenRoutes = {
+    "#overview": "screen-overview",
+    "#measurements": "screen-measurements",
+    "#alerts-panel": "screen-alerts",
+    "#history-panel": "screen-history",
+    "#reports": "screen-reports",
+    "#settings": "screen-settings"
+};
+
+document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+
+        const targetId = screenRoutes[link.getAttribute("href")];
+        if (!targetId) return;
+
+        document.querySelectorAll(".app-section").forEach(section => {
+            section.classList.remove("active");
+        });
+
+        const target = document.getElementById(targetId);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav a").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+    });
+});
+
 async function api(url, options={}) {
     const response = await fetch(url, options);
     const data = await response.json();
@@ -1789,7 +1838,7 @@ async function loadData() {
 
                 '<p><b>' +
                 Number(r.value_ntu).toFixed(2) +
-                ' NTU</b> вЂ” ' +
+                ' NTU</b> — ' +
                 escapeHtml(r.created_at) +
 
                 ' <span class="muted">(' +
@@ -1804,7 +1853,7 @@ async function loadData() {
 
                 '</p>'
 
-            ).join('') || 'Hozircha maвЂ™lumot yoвЂq';
+            ).join('') || 'Hozircha ma’lumot yo‘q';
 
 
         drawChart(rows);
@@ -1834,13 +1883,13 @@ async function loadData() {
 
             alarm.className = 'alert';
             alarm.textContent =
-                'OGOHLANTIRISH: oxirgi qiymat belgilangan chegaradan oshgan. MasвЂ™ul xodim tekshirishi kerak.';
+                'OGOHLANTIRISH: oxirgi qiymat belgilangan chegaradan oshgan. Mas’ul xodim tekshirishi kerak.';
 
         } else {
 
             alarm.className = 'ok';
             alarm.textContent =
-                'Faol ogohlantirish yoвЂq. Bu suv xavfsizligini tasdiqlamaydi.';
+                'Faol ogohlantirish yo‘q. Bu suv xavfsizligini tasdiqlamaydi.';
         }
 
 
@@ -1854,8 +1903,8 @@ async function loadData() {
                     (a.status === 'ACTIVE' ? 'alert' : 'ok') +
                     '">' +
 
-                   '<b>' + escapeHtml(a.status) + '</b> вЂ” ' +
-'<b>' + (Number(a.level) === 2 ? '2-DARAJA' : '1-DARAJA') + '</b> вЂ” ' +
+                   '<b>' + escapeHtml(a.status) + '</b> — ' +
+'<b>' + (Number(a.level) === 2 ? '2-DARAJA' : '1-DARAJA') + '</b> — ' +
                     Number(a.value_ntu).toFixed(2) + ' NTU' +
 
                     '<br><span class="muted">Chegara: ' +
@@ -1872,7 +1921,7 @@ async function loadData() {
                     '</div>'
 
                 ).join('')
-                : 'Hozircha ogohlantirish tarixi yoвЂq.';
+                : 'Hozircha ogohlantirish tarixi yo‘q.';
 
 
     } catch(e) {
@@ -1908,7 +1957,7 @@ function drawChart(rows) {
     if (!rows.length) {
 
         ctx.fillStyle = '#64748b';
-        ctx.fillText('Hozircha maвЂ™lumot yoвЂq', 55, 130);
+        ctx.fillText('Hozircha ma’lumot yo‘q', 55, 130);
 
         return;
     }
@@ -1946,7 +1995,7 @@ async function filterReadings() {
         return;
     }
     if (from > to) {
-        result.textContent = 'Sana oraligвЂi notoвЂgвЂri.';
+        result.textContent = 'Sana oralig‘i noto‘g‘ri.';
         return;
     }
 
@@ -1961,13 +2010,13 @@ async function filterReadings() {
             ? filtered.map(r =>
                 '<p><b>' +
                 Number(r.value_ntu).toFixed(2) +
-                ' NTU</b> вЂ” ' +
+                ' NTU</b> — ' +
                 escapeHtml(r.created_at) +
                 '<br><span class="muted">Izoh: ' +
-                escapeHtml(r.note || 'YoвЂq') +
+                escapeHtml(r.note || 'Yo‘q') +
                 '</span></p>'
             ).join('')
-            : 'Tanlangan davrda oвЂlchov topilmadi.';
+            : 'Tanlangan davrda o‘lchov topilmadi.';
     } catch (e) {
         result.textContent = e.message;
     }
@@ -1983,7 +2032,7 @@ function downloadFilteredExcel() {
         return;
     }
     if (from > to) {
-        alert('Sana oraligвЂi notoвЂgвЂri.');
+        alert('Sana oralig‘i noto‘g‘ri.');
         return;
     }
 
@@ -2009,7 +2058,7 @@ async function addReading() {
     ) {
 
         document.getElementById('message').textContent =
-            'NotoвЂgвЂri qiymat.';
+            'Noto‘g‘ri qiymat.';
 
         return;
     }
@@ -2042,7 +2091,7 @@ async function addReading() {
         document.getElementById('measurementNote').value = '';
 
         document.getElementById('message').textContent =
-            'OвЂlchov va izoh muvaffaqiyatli saqlandi.';
+            'O‘lchov va izoh muvaffaqiyatli saqlandi.';
 
         await loadData();
 
@@ -2066,7 +2115,7 @@ async function saveThreshold() {
     ) {
 
         document.getElementById('settingMessage').textContent =
-            'Chegara qiymatini toвЂgвЂri kiriting.';
+            'Chegara qiymatini to‘g‘ri kiriting.';
 
         return;
     }
@@ -2203,10 +2252,10 @@ def set_threshold(data: dict, request: Request):
     value = data.get("threshold")
 
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise HTTPException(400, "Chegara son boвЂlishi kerak")
+        raise HTTPException(400, "Chegara son bo‘lishi kerak")
 
     if not math.isfinite(value) or value < 0:
-        raise HTTPException(400, "Chegara notoвЂgвЂri")
+        raise HTTPException(400, "Chegara noto‘g‘ri")
 
     with connect_db() as db:
 
@@ -2344,7 +2393,7 @@ def add_reading(data: dict, request: Request):
                 )
 
                 telegram_message = (
-                    f"AQUA WATCH вЂ” {desired_level}-DARAJALI OGOHLANTIRISH\n\n"
+                    f"AQUA WATCH — {desired_level}-DARAJALI OGOHLANTIRISH\n\n"
                     f"Loyqalik: {value:.2f} NTU\n"
                     f"Belgilangan chegara: {threshold:.2f} NTU\n"
                     f"2-daraja chegarasi: {threshold * 2:.2f} NTU\n"
@@ -2362,7 +2411,7 @@ def add_reading(data: dict, request: Request):
 
                 if desired_level > old_level:
                     telegram_message = (
-                        "AQUA WATCH вЂ” 2-DARAJAGA KO'TARILDI!\n\n"
+                        "AQUA WATCH — 2-DARAJAGA KO'TARILDI!\n\n"
                         f"Loyqalik: {value:.2f} NTU\n"
                         f"Belgilangan chegara: {threshold:.2f} NTU\n"
                         f"2-daraja chegarasi: {threshold * 2:.2f} NTU\n"
@@ -2381,7 +2430,7 @@ def add_reading(data: dict, request: Request):
             )
 
             telegram_message = (
-                "AQUA WATCH вЂ” OGOHLANTIRISH YOPILDI\n\n"
+                "AQUA WATCH — OGOHLANTIRISH YOPILDI\n\n"
                 f"Joriy loyqalik: {value:.2f} NTU\n"
                 f"Belgilangan chegara: {threshold:.2f} NTU\n"
                 f"Vaqt: {now}\n\n"
@@ -2425,9 +2474,9 @@ def export_excel(
             datetime.strptime(date_from, "%Y-%m-%d")
             datetime.strptime(date_to, "%Y-%m-%d")
         except ValueError:
-            raise HTTPException(400, "Sana formati notoвЂgвЂri")
+            raise HTTPException(400, "Sana formati noto‘g‘ri")
         if date_from > date_to:
-            raise HTTPException(400, "Sana oraligвЂi notoвЂgвЂri")
+            raise HTTPException(400, "Sana oralig‘i noto‘g‘ri")
 
     workbook = Workbook()
     summary = workbook.active
@@ -2456,11 +2505,11 @@ def export_excel(
     total = len(values)
     average = sum(values) / total if total else 0
     maximum = max(values) if total else 0
-    summary.append(["Jami oвЂlchovlar", total])
-    summary.append(["OвЂrtacha loyqalik (NTU)", round(average, 2)])
+    summary.append(["Jami o‘lchovlar", total])
+    summary.append(["O‘rtacha loyqalik (NTU)", round(average, 2)])
     summary.append(["Eng yuqori loyqalik (NTU)", round(maximum, 2)])
 
-    history = workbook.create_sheet("OвЂlchovlar tarixi")
+    history = workbook.create_sheet("O‘lchovlar tarixi")
     history.append(["T/r", "Sana va vaqt", "Loyqalik (NTU)", "Manba", "Izoh"])
     for index, row in enumerate(rows, start=1):
         history.append([
