@@ -1,0 +1,881 @@
+﻿<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northwind Labs | AquaPulse SaaS Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1f1f23',
+                            900: '#18181b',
+                            950: '#09090b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter & JetBrains Mono Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .light body {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+        .light aside {
+            background-color: #FFFFFF !important;
+            border-color: #E2E8F0 !important;
+        }
+        .light header {
+            background-color: #FFFFFF !important;
+            border-color: #E2E8F0 !important;
+        }
+        .light .glass-panel {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        .light .glass-panel:hover {
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .light .text-zinc-100,
+        .light .text-zinc-200,
+        .light h1, .light h2, .light h3 {
+            color: #0F172A !important;
+        }
+        .light .text-zinc-400,
+        .light .text-zinc-500 {
+            color: #475569 !important;
+        }
+        .light #search-input {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        .light #search-input::placeholder {
+            color: #94A3B8 !important;
+        }
+        .light .glass-panel div[class*="bg-zinc-900"] {
+            background-color: #F8FAFC !important;
+            border-color: #E2E8F0 !important;
+        }
+        .light .glass-panel div[class*="bg-zinc-900"] p,
+        .light .glass-panel div[class*="bg-zinc-900"] span {
+            color: #0F172A !important;
+        }
+        .light .tooltip-box {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        /* Custom scrollbar for Linear aesthetic */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+        .light ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        
+        /* Tooltip animation */
+        .tooltip-box {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: all 0.2s ease-in-out;
+            pointer-events: none;
+        }
+        .group:hover .tooltip-box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+      html:not(.dark) body,
+  html:not(.dark) main,
+  html:not(.dark) .main-content,
+  html:not(.dark) #main-area {
+    background-color: #F4F6F9 !important;
+    color: #0F172A !important;
+  }
+  html:not(.dark) header,
+  html:not(.dark) nav,
+  html:not(.dark) aside {
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+  html:not(.dark) input {
+    background-color: #F1F5F9 !important;
+    border-color: #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+  html:not(.dark) .bg-\[\#111622\],
+  html:not(.dark) .bg-\[\#161B26\],
+  html:not(.dark) .bg-\[\#0B0F17\],
+  html:not(.dark) .bg-\[\#1A202C\],
+  html:not(.dark) .bg-slate-900,
+  html:not(.dark) .bg-slate-950,
+  html:not(.dark) .bg-gray-900 {
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+  html:not(.dark) .bg-\[\#1E2532\],
+  html:not(.dark) .bg-\[\#131824\],
+  html:not(.dark) .bg-slate-800 {
+    background-color: #F1F5F9 !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+  html:not(.dark) h1,
+  html:not(.dark) h2,
+  html:not(.dark) h3,
+  html:not(.dark) .text-white {
+    color: #0F172A !important;
+  }
+  html:not(.dark) .bg-blue-600.text-white,
+  html:not(.dark) .bg-indigo-600.text-white,
+  html:not(.dark) .bg-slate-900.text-white {
+    color: #FFFFFF !important;
+  }
+  html:not(.dark) body,
+  html:not(.dark) body > div,
+  html:not(.dark) main {
+    background-color: #F3F4F6 !important;
+    color: #111827 !important;
+  }
+  html:not(.dark) aside,
+  html:not(.dark) header,
+  html:not(.dark) [class*="bg-[#"] {
+    background-color: #FFFFFF !important;
+    border-color: #E5E7EB !important;
+    color: #111827 !important;
+  }
+  html:not(.dark) [class*="bg-[#"] [class*="bg-[#"] {
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+  }
+  html:not(.dark) [class*="text-white"],
+  html:not(.dark) [class*="text-slate-100"],
+  html:not(.dark) [class*="text-slate-200"],
+  html:not(.dark) [class*="text-gray-100"] {
+    color: #111827 !important;
+  }
+  html:not(.dark) .bg-indigo-600,
+  html:not(.dark) .bg-blue-600 {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+  }
+  html:not(.dark) .bg-indigo-600 *,
+  html:not(.dark) .bg-blue-600 * {
+    color: #FFFFFF !important;
+  }
+  html:not(.dark) header button,
+  html:not(.dark) header kbd,
+  html:not(.dark) [class*="bg-black"],
+  html:not(.dark) [class*="bg-zinc-9"],
+  html:not(.dark) [class*="bg-neutral-9"] {
+    background-color: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+</style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+    <!-- LEFT SIDEBAR (Linear / Northwind Labs Style) -->
+    <aside class="w-64 bg-zinc-900/90 dark:bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between hidden md:flex shrink-0 select-none transition-colors duration-300">
+        <div>
+            <!-- Workspace / Team Header -->
+            <div class="h-16 px-4 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/30 font-bold text-xs">
+                        NW
+                    </div>
+                    <div>
+                        <h1 class="font-semibold text-xs tracking-tight text-zinc-200">Northwind Labs</h1>
+                        <p class="text-[10px] text-zinc-400">Workspace</p>
+                    </div>
+                </div>
+                <button class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-3 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-indigo-500/10 text-indigo-400 font-medium text-xs transition-all">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span class="nav-text" data-uz="Bosh sahifa" data-ru="Главная">Bosh sahifa</span>
+                </a>
+                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 font-medium text-xs transition-all">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                        <span class="nav-text" data-uz="Sensorlar" data-ru="Датчики">Sensorlar</span>
+                    </div>
+                    <span class="bg-red-500/20 text-red-400 font-mono text-[10px] px-1.5 py-0.5 rounded flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
+                        <span id="badge-sensors">3</span>
+                    </span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 font-medium text-xs transition-all">
+                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                    <span class="nav-text" data-uz="Analitika" data-ru="Аналитика">Analitika</span>
+                </a>
+                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 font-medium text-xs transition-all">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                        <span class="nav-text" data-uz="Bildirishnomalar" data-ru="Уведомления">Bildirishnomalar</span>
+                    </div>
+                    <span class="bg-indigo-500/20 text-indigo-400 font-mono text-[10px] px-1.5 py-0.5 rounded">5</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 font-medium text-xs transition-all">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span class="nav-text" data-uz="Sozlamalar" data-ru="Настройки">Sozlamalar</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer / User Profile -->
+        <div class="p-3 border-t border-zinc-800">
+            <div class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-zinc-800/50 transition-colors cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-white font-semibold text-[10px] shadow-sm">
+                        AD
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-zinc-200">Admin Engineer</p>
+                        <p class="text-[10px] text-zinc-400">admin@northwind.io</p>
+                    </div>
+                </div>
+                <i data-lucide="more-horizontal" class="w-4 h-4 text-zinc-500"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 bg-zinc-950 transition-colors duration-300">
+
+        <!-- TOP HEADER -->
+        <header class="h-16 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-30 transition-colors duration-300">
+            <!-- Search & Command Bar -->
+            <div class="flex items-center gap-4 flex-1 max-w-lg">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400"></i>
+                    <input type="text" id="search-input" placeholder="Qidirish yoki buyruq berish... (Cmd + K)" class="w-full bg-zinc-800/70 text-zinc-200 placeholder-zinc-500 text-xs rounded-lg pl-9 pr-12 py-2 border border-zinc-700/60 focus:border-indigo-500 focus:outline-none transition-all">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-400 bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-700">⌘K</span>
+                </div>
+            </div>
+
+            <!-- Top Right Action Controls -->
+            <div class="flex items-center gap-3">
+                <!-- Alert Banner Indicator -->
+                <div id="header-alert-badge" class="hidden items-center gap-2 px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/30 rounded-full text-xs font-medium animate-pulse">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span id="alert-badge-text">Loyqalik yuqori!</span>
+                </div>
+
+                <!-- Language Switcher -->
+                <button id="lang-toggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-mono font-medium flex items-center gap-1.5 transition-all">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-zinc-400"></i>
+                    <span id="lang-label">UZ</span>
+                </button>
+
+                <!-- Voice Alarm Toggle -->
+                <button id="voice-toggle" onclick="toggleVoiceAlarm()" title="Ovozli ogohlantirish" class="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-all relative">
+                    <i data-lucide="volume-2" id="voice-icon" class="w-4 h-4"></i>
+                    <span id="voice-dot" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500"></span>
+                </button>
+
+                <!-- Dark/Light Mode Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-all">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTAINER -->
+        <main class="flex-1 p-6 space-y-6 overflow-y-auto">
+
+            <!-- Title & Status Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold tracking-tight text-zinc-100" data-uz="Suv Sifati va Loyqaligi Monitoringi" data-ru="Мониторинг мутности и качества воды">Suv Sifati va Loyqaligi Monitoringi</h2>
+                    <p class="text-xs text-zinc-400 mt-0.5" data-uz="Northwind Labs sensor telemetriyasi va stansiya holati" data-ru="Телеметрия датчиков Northwind Labs и состояние станции">Northwind Labs sensor telemetriyasi va stansiya holati</p>
+                </div>
+                <div class="flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-xs font-medium border border-emerald-500/20 w-fit shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span id="live-status-text" data-uz="Jonli ulanish faol (3s)" data-ru="Живое соединение активно (3с)">Jonli ulanish faol (3s)</span>
+                </div>
+            </div>
+
+            <!-- TOP 4 STATS CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Stat 1 -->
+                <div class="glass-panel p-4 rounded-xl flex items-center justify-between group cursor-default">
+                    <div>
+                        <p class="text-xs text-zinc-400 font-medium" data-uz="O'rtacha Loyqalik" data-ru="Средняя мутность">O'rtacha Loyqalik</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-turbidity" class="text-2xl font-bold font-mono tracking-tight tabular-nums text-zinc-100 group-hover:text-indigo-400 transition-colors">0.65</span>
+                            <span class="text-xs text-zinc-500 font-mono">NTU</span>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="waves" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="glass-panel p-4 rounded-xl flex items-center justify-between group cursor-default">
+                    <div>
+                        <p class="text-xs text-zinc-400 font-medium" data-uz="Suv Harorati" data-ru="Температура воды">Suv Harorati</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-temp" class="text-2xl font-bold font-mono tracking-tight tabular-nums text-zinc-100 group-hover:text-indigo-400 transition-colors">18.4</span>
+                            <span class="text-xs text-zinc-500 font-mono">°C</span>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="thermometer" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="glass-panel p-4 rounded-xl flex items-center justify-between group cursor-default">
+                    <div>
+                        <p class="text-xs text-zinc-400 font-medium" data-uz="Kislorod / pH" data-ru="Кислотность pH">Kislorod / pH</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-ph" class="text-2xl font-bold font-mono tracking-tight tabular-nums text-zinc-100 group-hover:text-indigo-400 transition-colors">7.2</span>
+                            <span class="text-xs text-zinc-500 font-mono">pH</span>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="glass-panel p-4 rounded-xl flex items-center justify-between group cursor-default">
+                    <div>
+                        <p class="text-xs text-zinc-400 font-medium" data-uz="Suv Sarfi" data-ru="Расход воды">Suv Sarfi</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-flow" class="text-2xl font-bold font-mono tracking-tight tabular-nums text-zinc-100 group-hover:text-indigo-400 transition-colors">142.5</span>
+                            <span class="text-xs text-zinc-500 font-mono">m³/s</span>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="gauge" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MIDDLE GRID: BAR CHART WITH MICRO-TOOLTIP (LEFT), SEMICIRCLE GAUGE (CENTER), STEPS PANEL (RIGHT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- LEFT: Bar Chart with Interactive Tooltips ("Runs by status" style) -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-sm text-zinc-200" data-uz="Sensor Faolligi (Runs by status)" data-ru="Активность датчиков">Sensor Faolligi</h3>
+                            <p class="text-[11px] text-zinc-400">Oxirgi 24 soatlik telemetriya</p>
+                        </div>
+                        <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+                            Live
+                        </span>
+                    </div>
+
+                    <!-- Custom SVG Bar Chart with Hover Tooltips -->
+                    <div class="h-36 w-full flex items-end gap-2 pt-8 px-2 relative">
+                        <!-- Bar 1 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[60%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                04:00 - 68%
+                            </div>
+                        </div>
+                        <!-- Bar 2 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[85%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                08:00 - 85%
+                            </div>
+                        </div>
+                        <!-- Bar 3 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[45%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                12:00 - 45%
+                            </div>
+                        </div>
+                        <!-- Bar 4 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[90%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                16:00 - 90%
+                            </div>
+                        </div>
+                        <!-- Bar 5 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[75%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                20:00 - 75%
+                            </div>
+                        </div>
+                        <!-- Bar 6 (Peak) -->
+                        <div class="flex-1 bg-indigo-500 hover:bg-indigo-400 rounded-t transition-all duration-200 h-[95%] relative group cursor-pointer shadow-lg shadow-indigo-500/20">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                23:00 - 95% (Peak)
+                            </div>
+                        </div>
+                        <!-- Bar 7 -->
+                        <div class="flex-1 bg-zinc-800/70 hover:bg-indigo-500 rounded-t transition-all duration-200 h-[80%] relative group cursor-pointer">
+                            <div class="tooltip-box absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shadow-xl z-20">
+                                24:00 - 80%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between text-[10px] text-zinc-500 font-mono mt-3 border-t border-zinc-800/80 pt-2">
+                        <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
+                    </div>
+                </div>
+
+                <!-- CENTER: Semicircle Gauge ("Credit usage" style) -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h3 class="font-semibold text-sm text-zinc-200" data-uz="Suv Sifati Indikatori" data-ru="Качество воды">Suv Sifati Indikatori</h3>
+                            <p class="text-[11px] text-zinc-400">Credit usage / Sifat balansi</p>
+                        </div>
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+
+                    <div class="relative w-44 h-24 mx-auto my-auto overflow-hidden">
+                        <svg viewBox="0 0 100 50" class="w-full h-full">
+                            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#27272a" stroke-width="10" stroke-linecap="round"/>
+                            <path id="gauge-arc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="15" class="transition-all duration-500"/>
+                        </svg>
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 text-center">
+                            <span id="quality-score-val" class="text-3xl font-bold font-mono tabular-nums text-zinc-100">96</span>
+                            <span class="text-xs text-zinc-400">%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/60 rounded-xl p-3 border border-zinc-800/80 flex items-center justify-between text-xs mt-3">
+                        <span class="text-zinc-400" data-uz="Holat reytingi:" data-ru="Статус рейтинга:">Holat reytingi:</span>
+                        <span id="quality-status-text" class="text-emerald-400 font-semibold flex items-center gap-1.5" data-uz="A'lo darajada" data-ru="Отлично">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            A'lo darajada
+                        </span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Purification Steps Panel (Steps/Triggers) -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-sm text-zinc-200 flex items-center gap-2">
+                                <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
+                                <span data-uz="Tozalash Bosqichlari" data-ru="Этапы очистки">Tozalash Bosqichlari</span>
+                            </h3>
+                            <span class="text-[10px] font-mono text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded">Steps</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <!-- Step 1 -->
+                            <div class="flex items-center gap-3 p-2 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-indigo-500/40 transition-colors">
+                                <div class="w-6 h-6 rounded bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-[10px]">1</div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-medium truncate text-zinc-200" data-uz="Koagulyatsiya" data-ru="Коагуляция">Koagulyatsiya</p>
+                                    <p class="text-[10px] text-zinc-500 font-mono">1.2 mg/l</p>
+                                </div>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="flex items-center gap-3 p-2 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-indigo-500/40 transition-colors">
+                                <div class="w-6 h-6 rounded bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-[10px]">2</div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-medium truncate text-zinc-200" data-uz="Tiniqlashtirish" data-ru="Отстойник">Tiniqlashtirish</p>
+                                    <p class="text-[10px] text-zinc-500 font-mono">Normal</p>
+                                </div>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="flex items-center gap-3 p-2 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-indigo-500/40 transition-colors">
+                                <div class="w-6 h-6 rounded bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-[10px]">3</div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-medium truncate text-zinc-200" data-uz="Qum filtrlari" data-ru="Песчаные фильтры">Qum filtrlari</p>
+                                    <p class="text-[10px] text-zinc-500 font-mono">2.1 bar</p>
+                                </div>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="flex items-center gap-3 p-2 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-indigo-500/40 transition-colors">
+                                <div class="w-6 h-6 rounded bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-[10px]">4</div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-medium truncate text-zinc-200" data-uz="UV Sterilizatsiya" data-ru="УФ Стерилизация">UV Sterilizatsiya</p>
+                                    <p class="text-[10px] text-zinc-500 font-mono">45 mJ/cm²</p>
+                                </div>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] text-zinc-400">
+                        <span data-uz="Keyingi sikl:" data-ru="Следующий цикл:">Keyingi sikl:</span>
+                        <span class="font-mono text-zinc-200">04:30 min</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CARDS GRID WITH COLORFUL SQUARE ICONS AND SPARKLINE CURVES -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- CARD 1: Turbidity -->
+                <div id="card-turbidity" class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Mутность NTU" data-ru="Мутность NTU">Mутность NTU</span>
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="waves" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-turbidity" class="text-3xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">0.65</span>
+                        <span class="text-xs text-zinc-500 font-mono">NTU</span>
+                    </div>
+                    <!-- Sparkline Bezier -->
+                    <div class="h-10 w-full">
+                        <svg viewBox="0 0 100 30" class="w-full h-full stroke-cyan-400 fill-cyan-400/10">
+                            <path d="M 0 25 Q 25 10, 50 18 T 100 5 L 100 30 L 0 30 Z" />
+                            <path d="M 0 25 Q 25 10, 50 18 T 100 5" fill="none" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Norm: &lt; 1.00 NTU</span>
+                        <span id="turbidity-status" class="text-emerald-400 font-semibold flex items-center gap-1.5" data-uz="Barqaror" data-ru="Стабильно">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Barqaror
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Temperature -->
+                <div class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Температура °C" data-ru="Температура °C">Температура °C</span>
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="thermometer" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-temp" class="text-3xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">18.4</span>
+                        <span class="text-xs text-zinc-500 font-mono">°C</span>
+                    </div>
+                    <div class="h-10 w-full">
+                        <svg viewBox="0 0 100 30" class="w-full h-full stroke-amber-400 fill-amber-400/10">
+                            <path d="M 0 20 Q 30 25, 60 12 T 100 15 L 100 30 L 0 30 Z" />
+                            <path d="M 0 20 Q 30 25, 60 12 T 100 15" fill="none" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Optimal: 15-22 °C</span>
+                        <span class="text-emerald-400 font-semibold" data-uz="Normal" data-ru="Норма">Normal</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: pH -->
+                <div class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Кислотность pH" data-ru="Кислотность pH">Кислотность pH</span>
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-ph" class="text-3xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">7.2</span>
+                        <span class="text-xs text-zinc-500 font-mono">pH</span>
+                    </div>
+                    <div class="h-10 w-full">
+                        <svg viewBox="0 0 100 30" class="w-full h-full stroke-purple-400 fill-purple-400/10">
+                            <path d="M 0 15 Q 25 5, 50 20 T 100 10 L 100 30 L 0 30 Z" />
+                            <path d="M 0 15 Q 25 5, 50 20 T 100 10" fill="none" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Range: 6.5 - 8.5</span>
+                        <span class="text-emerald-400 font-semibold" data-uz="Neytral" data-ru="Нейтрально">Neytral</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: Flow Rate -->
+                <div class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Расход воды" data-ru="Расход воды">Расход воды</span>
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="gauge" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-flow" class="text-3xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">142.5</span>
+                        <span class="text-xs text-zinc-500 font-mono">m³/s</span>
+                    </div>
+                    <div class="h-10 w-full">
+                        <svg viewBox="0 0 100 30" class="w-full h-full stroke-blue-400 fill-blue-400/10">
+                            <path d="M 0 18 Q 40 8, 70 22 T 100 12 L 100 30 L 0 30 Z" />
+                            <path d="M 0 18 Q 40 8, 70 22 T 100 12" fill="none" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Max: 200 m³/s</span>
+                        <span class="text-emerald-400 font-semibold" data-uz="Faol" data-ru="Активно">Faol</span>
+                    </div>
+                </div>
+
+                <!-- CARD 5: Reservoir -->
+                <div class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Резервуар" data-ru="Резервуар">Резервуар</span>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="cylinder" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-reservoir" class="text-3xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">88</span>
+                        <span class="text-xs text-zinc-500 font-mono">%</span>
+                    </div>
+                    <div class="h-10 w-full">
+                        <svg viewBox="0 0 100 30" class="w-full h-full stroke-emerald-400 fill-emerald-400/10">
+                            <path d="M 0 10 Q 50 25, 100 8 L 100 30 L 0 30 Z" />
+                            <path d="M 0 10 Q 50 25, 100 8" fill="none" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Capacity: 5000 m³</span>
+                        <span class="text-emerald-400 font-semibold" data-uz="To'la" data-ru="Заполнено">To'la</span>
+                    </div>
+                </div>
+
+                <!-- CARD 6: Filters -->
+                <div class="glass-panel p-4 rounded-2xl relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-zinc-400 font-medium" data-uz="Фильтры" data-ru="Фильтры">Фильтры</span>
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="filter" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span id="val-filters" class="text-2xl font-bold font-mono tracking-tight tabular-nums text-zinc-100">Optimal</span>
+                    </div>
+                    <div class="h-10 w-full flex items-center px-1">
+                        <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
+                            <div class="bg-indigo-500 h-2 rounded-full transition-all duration-500" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-zinc-500 border-t border-zinc-800/80 pt-2">
+                        <span>Resource: 85%</span>
+                        <span class="text-indigo-400 font-semibold" data-uz="4 ta faol" data-ru="4 активных">4 ta faol</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM SECTION: EVENTS TABLE WITH COLORFUL PILLS -->
+            <div class="glass-panel rounded-2xl p-5 border border-zinc-800">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="list-filter" class="w-4 h-4 text-indigo-400"></i>
+                        <h3 class="font-semibold text-sm text-zinc-200" data-uz="So'nggi Voqealar va Jurnallar" data-ru="Последние события и журналы">So'nggi Voqealar va Jurnallar</h3>
+                    </div>
+                    <span class="text-xs font-mono text-zinc-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Live Stream logs
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs font-mono">
+                        <thead class="bg-zinc-900/80 text-zinc-400 uppercase tracking-wider font-semibold">
+                            <tr>
+                                <th class="p-3 rounded-l-lg font-mono text-[11px]" data-uz="Vaqt" data-ru="Время">Vaqt</th>
+                                <th class="p-3 font-mono text-[11px]" data-uz="Turi" data-ru="Тип">Turi</th>
+                                <th class="p-3 rounded-r-lg font-sans text-xs" data-uz="Xabar" data-ru="Сообщение">Xabar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="events-tbody" class="divide-y divide-zinc-800/50">
+                            <tr class="hover:bg-zinc-900/40 transition-colors">
+                                <td class="p-3 text-zinc-500">12:42:15</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-semibold text-[10px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>INFO</span></td>
+                                <td class="p-3 event-msg text-zinc-300 font-sans" data-uz="Tizim normal rejimda ishlamoqda" data-ru="Система работает в штатном режиме">Tizim normal rejimda ishlamoqda</td>
+                            </tr>
+                            <tr class="hover:bg-zinc-900/40 transition-colors">
+                                <td class="p-3 text-zinc-500">12:40:02</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold text-[10px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>SUCCESS</span></td>
+                                <td class="p-3 event-msg text-zinc-300 font-sans" data-uz="№3 Filtr yuvish jarayoni muvaffaqiyatli yakunlandi" data-ru="Процесс промывки фильтра №3 успешно завершен">№3 Filtr yuvish jarayoni muvaffaqiyatli yakunlandi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT & REAL-TIME SSE LOGIC -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Language toggle state ('uz' or 'ru')
+        let currentLang = 'uz';
+        function toggleLanguage() {
+            currentLang = currentLang === 'uz' ? 'ru' : 'uz';
+            document.getElementById('lang-label').innerText = currentLang.toUpperCase();
+            
+            // Translate elements
+            document.querySelectorAll('[data-uz]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.nav-text').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.event-msg').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.innerText = text;
+            });
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+            }
+        }
+
+        // Voice alarm toggle
+        let voiceEnabled = true;
+        function toggleVoiceAlarm() {
+            voiceEnabled = !voiceEnabled;
+            const dot = document.getElementById('voice-dot');
+            const icon = document.getElementById('voice-icon');
+            if (voiceEnabled) {
+                dot.className = 'absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500';
+                icon.setAttribute('data-lucide', 'volume-2');
+            } else {
+                dot.className = 'absolute top-1 right-1 w-2 h-2 rounded-full bg-zinc-500';
+                icon.setAttribute('data-lucide', 'volume-x');
+            }
+            lucide.createIcons();
+        }
+
+        // Speech synthesis for voice alarm
+        function playVoiceAlert(msg) {
+            if (!voiceEnabled) return;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(msg);
+                utterance.lang = currentLang === 'uz' ? 'uz-UZ' : 'ru-RU';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // SSE Real-time connection
+        const eventSource = new EventSource('/stream');
+        eventSource.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            // Update card values
+            document.getElementById('val-turbidity').innerText = data.turbidity;
+            document.getElementById('stat-turbidity').innerText = data.turbidity;
+            document.getElementById('val-temp').innerText = data.temperature;
+            document.getElementById('stat-temp').innerText = data.temperature;
+            document.getElementById('val-ph').innerText = data.ph;
+            document.getElementById('stat-ph').innerText = data.ph;
+            document.getElementById('val-flow').innerText = data.flow_rate;
+            document.getElementById('stat-flow').innerText = data.flow_rate;
+            document.getElementById('val-reservoir').innerText = data.reservoir;
+            document.getElementById('quality-score-val').innerText = data.quality_score;
+
+            // Gauge SVG arc offset calculation (circumference is 125.6)
+            const offset = 125.6 - (data.quality_score / 100) * 110;
+            const gaugeArc = document.getElementById('gauge-arc');
+            if (gaugeArc) gaugeArc.style.strokeDashoffset = offset;
+
+            // Alert handling
+            const turbidityCard = document.getElementById('card-turbidity');
+            const headerBadge = document.getElementById('header-alert-badge');
+            const turbidityStatus = document.getElementById('turbidity-status');
+
+            if (data.is_alert) {
+                turbidityCard.classList.add('ring-2', 'ring-red-500', 'animate-pulse');
+                headerBadge.classList.remove('hidden');
+                headerBadge.classList.add('flex');
+                document.getElementById('alert-badge-text').innerText = currentLang === 'uz' ? `Loyqalik yuqori: ${data.turbidity} NTU!` : `Высокая мутность: ${data.turbidity} NTU!`;
+                turbidityStatus.innerText = currentLang === 'uz' ? 'OGOHLANTIRISH!' : 'ВНИМАНИЕ!';
+                turbidityStatus.className = 'text-red-400 font-bold';
+
+                // Play voice alert
+                const alertMsg = currentLang === 'uz' ? data.alert_msg_uz : data.alert_msg_ru;
+                playVoiceAlert(alertMsg);
+
+                // Add to events table
+                addEventRow(data.timestamp, 'ALERT', alertMsg);
+            } else {
+                turbidityCard.classList.remove('ring-2', 'ring-red-500', 'animate-pulse');
+                headerBadge.classList.add('hidden');
+                headerBadge.classList.remove('flex');
+                turbidityStatus.innerHTML = currentLang === 'uz' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Barqaror' : '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Стабильно';
+                turbidityStatus.className = 'text-emerald-400 font-semibold flex items-center gap-1.5';
+            }
+        };
+
+        function addEventRow(time, type, message) {
+            const tbody = document.getElementById('events-tbody');
+            if (!tbody) return;
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-zinc-900/40 transition-colors';
+            const badgeClass = type === 'ALERT' ? 'bg-red-500/10 text-red-400' : 'bg-indigo-500/10 text-indigo-400';
+            const dotClass = type === 'ALERT' ? 'bg-red-400 animate-pulse' : 'bg-indigo-400';
+            tr.innerHTML = `
+                <td class="p-3 text-zinc-500 font-mono">${time}</td>
+                <td class="p-3"><span class="px-2.5 py-1 rounded-full ${badgeClass} font-semibold text-[10px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>${type}</span></td>
+                <td class="p-3 event-msg text-red-400 font-sans font-medium">${message}</td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+            if (tbody.children.length > 8) {
+                tbody.removeChild(tbody.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
